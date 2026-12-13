@@ -4,10 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SkolaRaport - Frånvaro hantering</title>
-	<link rel="icon" type="image/png" sizes="16x16" href="favicons.png">
-	<link rel="icon" type="image/png" sizes="32x32" href="favicons.png">
-	<link rel="icon" type="image/png" sizes="48x48" href="favicons.png">
-	<link rel="icon" href="favicons.ico">
+    <meta name="theme-color" content="#7030a0">
+    <link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="assets/icon-192.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/400.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/600.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5.0.18/700.css">
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -335,8 +337,9 @@
             height: auto;
         }
     </style>
+    <link rel="stylesheet" href="css/fr-theme.css?v=2.0.0">
 </head>
-<body>
+<body class="fr">
     <div class="container">
         <!-- Toast notifications -->
         <div class="toast-container"></div>
@@ -367,24 +370,34 @@
         </div>
         
         <!-- Header -->
-        <div class="header text-center">
-            <h1><i class="fas fa-school me-2"></i>SkolaRaport - Frånvaro hantering</h1>
-            <p class="lead">Hantera och rapportera elevers frånvaro på ett effektivt sätt</p>
-            
-            <!-- User info section -->
+        <header class="fr-topbar">
+            <a class="fr-brand" href="./">
+                <img src="assets/geomira-mark.png" alt="">
+                <div><div class="fr-brand-name">Skola<b>Raport</b></div><div class="fr-brand-sub">Frånvarohantering · Team Geomira</div></div>
+            </a>
+            <nav class="fr-apps" aria-label="Geomira-appar">
+                <a href="https://teamgeomira.github.io/Tidbok/" target="_blank" rel="noopener">Tidbok</a>
+                <a href="https://teamgeomira.github.io/Korjournal/" target="_blank" rel="noopener">Körjournal</a>
+            </nav>
             <div class="user-info" id="userInfo" style="display: none;">
-                <span class="user-email" id="userEmail"></span>
-                <button id="manageStudentsBtn" class="btn btn-sm btn-outline-light me-2">
-                    <i class="fas fa-users me-1"></i> Hantera elever
+                <span class="fr-user"><span class="fr-avatar" id="frAvatar">?</span><span class="user-email" id="userEmail"></span></span>
+                <button id="manageStudentsBtn" class="btn btn-sm fr-btn-outline">
+                    <i class="fas fa-users me-1"></i><span class="fr-hide-sm"> Hantera elever</span>
                 </button>
-                <button id="logoutBtn" class="btn btn-sm btn-outline-light">
-                    <i class="fas fa-sign-out-alt me-1"></i> Logga ut
+                <button id="logoutBtn" class="btn btn-sm fr-btn-danger">
+                    <i class="fas fa-sign-out-alt me-1"></i><span class="fr-hide-sm"> Logga ut</span>
                 </button>
             </div>
+        </header>
+        <div class="fr-page-head">
+            <div class="fr-eyebrow">Frånvarohantering</div>
+            <h1 class="fr-title" id="frGreeting">Hantera och rapportera frånvaro</h1>
+            <div class="fr-date" id="frDate"></div>
         </div>
-        
+
         <!-- Authentication Section (shown when not logged in) -->
         <div id="authSection" class="auth-section">
+            <div class="fr-auth-logo"><img src="assets/geomira-mark.png" alt=""><div><b>SkolaRaport</b><span>Logga in eller skapa ett konto</span></div></div>
             <div class="row">
                 <div class="col-md-6">
                     <h3>Logga in</h3>
@@ -551,7 +564,7 @@
             
             <!-- Footer -->
             <div class="footer">
-                <p>&copy; 2023 SkolaRaport - Alla rättigheter förbehållna</p>
+                <p>&copy; <span id="frYear"></span> Team Geomira AB · SkolaRaport v2.0 · Alla rättigheter förbehållna</p>
             </div>
         </div>
     </div>
@@ -799,6 +812,7 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        function frEsc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
         // Firebase configuration
         const firebaseConfig = {
             apiKey: "AIzaSyDCkm9d4vIa9H52dCIMgyiGDcXWh9y3Ruk",
@@ -916,6 +930,15 @@
             document.getElementById('appSection').style.display = 'block';
             document.getElementById('userInfo').style.display = 'flex';
             document.getElementById('userEmail').textContent = currentUser.email;
+            try {
+                const em = currentUser.email || ''; const f = em.split('@')[0].split(/[ ._-]/)[0];
+                const nm = f ? f.charAt(0).toUpperCase() + f.slice(1) : '';
+                document.getElementById('frAvatar').textContent = (nm || '?').charAt(0);
+                if (nm) document.getElementById('frGreeting').textContent = 'Hej, ' + nm;
+                const t = new Date().toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+                document.getElementById('frDate').textContent = t.charAt(0).toUpperCase() + t.slice(1);
+                const y = document.getElementById('frYear'); if (y) y.textContent = new Date().getFullYear();
+            } catch (e) {}
         }
         
         function login(e) {
@@ -1083,7 +1106,7 @@
                 const listItem = document.createElement('li');
                 listItem.className = 'list-group-item d-flex justify-content-between align-items-center';
                 listItem.innerHTML = `
-                    ${student.name}
+                    ${frEsc(student.name)}
                     <button class="btn btn-sm btn-outline-danger delete-student-btn" data-id="${student.id}">
                         <i class="fas fa-trash"></i>
                     </button>
@@ -1244,11 +1267,11 @@
                     
                     row.innerHTML = `
                         <td>${formattedDate}</td>
-                        <td>${absence.studentName}</td>
-                        <td>${absence.reason}</td>
+                        <td>${frEsc(absence.studentName)}</td>
+                        <td>${frEsc(absence.reason)}</td>
                         <td>${absence.schoolHours || 0}</td>
                         <td>${absence.homeHours || 8}</td>
-                        <td>${absence.notes || '-'}</td>
+                        <td>${frEsc(absence.notes || '-')}</td>
                         <td class="action-buttons">
                             <button class="btn btn-sm btn-outline-primary edit-btn" data-id="${absence.id}">
                                 <i class="fas fa-edit"></i>
@@ -2119,11 +2142,11 @@
 						html += `
 							<tr>
 								<td>${formatDateShort(absence.date)}</td>
-								<td>${absence.studentName}</td>
-								<td>${absence.reason}</td>
+								<td>${frEsc(absence.studentName)}</td>
+								<td>${frEsc(absence.reason)}</td>
 								<td>${absence.schoolHours || 0}</td>
 								<td>${absence.homeHours || 8}</td>
-								<td>${absence.notes || '-'}</td>
+								<td>${frEsc(absence.notes || '-')}</td>
 							</tr>
 						`;
 					});
@@ -2156,17 +2179,17 @@
 		}
 
 		function printPreview() {
-			// Obtener contenido de la previsualización (ya incluye título y fecha)
+			// Skriv ut förhandsvisningen i en dold ram – sidan behöver inte laddas om
 			const printContent = document.getElementById('previewBody').innerHTML;
-			const originalContent = document.body.innerHTML;
-
-			// Imprimir exactamente lo que se ve en la previsualización
-			document.body.innerHTML = `<div style="padding: 30px;">${printContent}</div>`;
-			window.print();
-
-			// Restaurar contenido original
-			document.body.innerHTML = originalContent;
-			location.reload();
+			const frame = document.createElement('iframe');
+			frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+			document.body.appendChild(frame);
+			const styles = Array.from(document.querySelectorAll('link[rel=stylesheet]')).map(l => '<link rel="stylesheet" href="' + l.href + '">').join('');
+			const d = frame.contentDocument;
+			d.open();
+			d.write('<!DOCTYPE html><html lang="sv"><head><meta charset="utf-8"><title>Frånvarorapport</title>' + styles + '<style>body{padding:30px;background:#fff;font-family:Inter,Arial,sans-serif} table{width:100%;border-collapse:collapse} th,td{border:1px solid #ddd;padding:6px;font-size:12px}</style></head><body>' + printContent + '</body></html>');
+			d.close();
+			setTimeout(() => { frame.contentWindow.focus(); frame.contentWindow.print(); setTimeout(() => frame.remove(), 1500); }, 400);
 		}
 
 		function saveAs(blob, fileName) {
