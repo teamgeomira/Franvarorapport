@@ -1,0 +1,110 @@
+/*!
+ * SkolaRaport · css/fr-theme.css – Team Geomira designsystem för Bootstrap-appen
+ */
+:root {
+  --gm-purple: #7030a0; --gm-purple-600: #5f2789; --gm-purple-700: #4c1f6e;
+  --gm-indigo: #6f74b7; --gm-lilac: #b5acd4; --gm-lilac-50: #f5f3fb; --gm-lilac-100: #ece8f7;
+  --ink-900: #161327; --ink-700: #3b3752; --ink-500: #6b6782; --ink-400: #8f8ba5;
+  --line: #e6e3ef; --line-strong: #d6d1e6; --canvas: #f6f5fa; --ok: #0f9d76; --danger: #dc2626;
+  --sh-xs: 0 1px 2px rgba(22,19,39,.06); --sh-sm: 0 1px 3px rgba(22,19,39,.08), 0 1px 2px rgba(22,19,39,.04);
+  --sh-md: 0 8px 24px -8px rgba(22,19,39,.18); --sh-lg: 0 24px 48px -12px rgba(22,19,39,.28);
+  --ring: 0 0 0 3px rgba(112,48,160,.22);
+  --primary-color: #7030a0; --bs-primary: #7030a0; --bs-primary-rgb: 112,48,160; --bs-link-color: #7030a0;
+}
+body.fr { background: var(--canvas) !important; color: var(--ink-900); font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif !important; -webkit-font-smoothing: antialiased; padding-top: 14px; }
+.fr .container { max-width: 1240px; }
+
+/* Topbar */
+.fr-topbar { position: sticky; top: 10px; z-index: 40; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; padding: 10px 14px 10px 12px; margin-bottom: 24px;
+  background: rgba(255,255,255,.92); backdrop-filter: saturate(160%) blur(12px); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--sh-sm); }
+.fr-brand { display: flex; align-items: center; gap: 11px; text-decoration: none; color: inherit; }
+.fr-brand img { width: 38px; height: 38px; }
+.fr-brand-name { font-weight: 750; font-size: 1.06rem; letter-spacing: -.02em; line-height: 1.1; color: var(--ink-900); }
+.fr-brand-name b { color: var(--gm-purple); }
+.fr-brand-sub { font-size: .72rem; color: var(--ink-500); font-weight: 500; }
+.fr-apps { display: flex; gap: 2px; }
+.fr-apps a { padding: .42rem .68rem; border-radius: 9px; font-size: .82rem; font-weight: 600; color: var(--ink-700); text-decoration: none; border: 1px solid transparent; }
+.fr-apps a:hover { background: var(--gm-lilac-50); color: var(--gm-purple-700); border-color: var(--line); }
+.fr .user-info { position: static !important; margin-left: auto; display: flex; align-items: center; gap: 8px; }
+.fr-user { display: flex; align-items: center; gap: 8px; padding: 3px 10px 3px 3px; border-radius: 11px; border: 1px solid var(--line); background: #fff; }
+.fr-avatar { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: .82rem; background: linear-gradient(135deg, var(--gm-purple), var(--gm-indigo)); }
+.fr .user-email { margin: 0 !important; font-size: .8rem !important; font-weight: 600; color: var(--ink-700); }
+.fr-btn-outline { background: #fff !important; color: var(--ink-700) !important; border: 1px solid var(--line-strong) !important; border-radius: 10px !important; font-weight: 600 !important; }
+.fr-btn-outline:hover { background: var(--gm-lilac-50) !important; color: var(--gm-purple-700) !important; }
+.fr-btn-danger { background: #fff !important; color: var(--danger) !important; border: 1px solid #fecaca !important; border-radius: 10px !important; font-weight: 600 !important; }
+.fr-btn-danger:hover { background: #fef2f2 !important; }
+.fr-page-head { margin-bottom: 20px; }
+.fr-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gm-indigo); }
+.fr-title { font-size: 1.6rem; font-weight: 750; letter-spacing: -.025em; margin: 2px 0 0; color: var(--ink-900); }
+.fr-date { font-size: .9rem; color: var(--ink-500); margin-top: 2px; }
+
+/* Inloggning */
+.fr .auth-section { max-width: 880px; margin: 10px auto 30px; padding: 32px !important; border: 1px solid var(--line); border-radius: 20px !important; box-shadow: var(--sh-lg) !important; }
+.fr .auth-section h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; margin-bottom: 16px; }
+.fr-auth-logo { display: flex; align-items: center; gap: 14px; padding-bottom: 20px; margin-bottom: 22px; border-bottom: 1px solid var(--line); }
+.fr-auth-logo img { width: 52px; height: 52px; padding: 6px; border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--sh-sm); }
+.fr-auth-logo b { display: block; font-size: 1.3rem; letter-spacing: -.02em; }
+.fr-auth-logo span { color: var(--ink-500); font-size: .9rem; }
+
+/* Formulär och knappar */
+.fr .form-control, .fr .form-select { border: 1px solid var(--line-strong); border-radius: 10px; padding: .6rem .8rem; box-shadow: var(--sh-xs); }
+.fr .form-control:focus, .fr .form-select:focus { border-color: var(--gm-purple); box-shadow: var(--ring); }
+.fr .input-group-text { background: var(--gm-lilac-50); border-color: var(--line-strong); color: var(--gm-indigo); border-radius: 10px 0 0 10px; }
+.fr .input-group > .form-control, .fr .input-group > .form-select { border-radius: 0 10px 10px 0; }
+.fr .form-label { font-size: .8rem; font-weight: 650; color: var(--ink-700); }
+.fr .form-check-input:checked { background-color: var(--gm-purple); border-color: var(--gm-purple); }
+.fr .form-check-input:focus { box-shadow: var(--ring); }
+.fr .btn { border-radius: 10px; font-weight: 600; }
+.fr .btn-primary { background: linear-gradient(180deg,#7b3bad,var(--gm-purple)) !important; border-color: var(--gm-purple-600) !important; box-shadow: 0 4px 12px -4px rgba(112,48,160,.55); }
+.fr .btn-primary:hover { background: var(--gm-purple-600) !important; }
+.fr .btn-success { background: linear-gradient(180deg,#14b087,var(--ok)) !important; border-color: #0b7d5e !important; }
+.fr .btn-secondary { background: #fff !important; color: var(--ink-700) !important; border: 1px solid var(--line-strong) !important; }
+.fr .btn-secondary:hover { background: var(--gm-lilac-50) !important; color: var(--gm-purple-700) !important; }
+.fr .btn-export, .fr .btn-view { border-radius: 10px !important; }
+.fr .btn-outline-primary { color: var(--gm-purple) !important; border-color: var(--gm-lilac) !important; }
+.fr .btn-outline-primary:hover { background: var(--gm-lilac-50) !important; }
+
+/* Kort, tabeller, statistik */
+.fr .records-section, .fr .stats-section, .fr .chart-container, .fr .card:not(.stats-card) { background: #fff; border: 1px solid var(--line) !important; border-radius: 16px !important; box-shadow: var(--sh-sm) !important; }
+.fr .records-section, .fr .stats-section { padding: 22px; margin-bottom: 22px; }
+.fr .section-title { font-size: 1.05rem !important; font-weight: 700 !important; letter-spacing: -.01em; color: var(--ink-900) !important; border: 0 !important; padding: 0 !important; margin-bottom: 16px !important; }
+.fr .section-title::after { display: none !important; }
+.fr .stats-card { border: 1px solid var(--line) !important; border-radius: 16px !important; box-shadow: var(--sh-sm) !important; background: #fff !important; color: var(--ink-900) !important; overflow: hidden; position: relative; }
+.fr .stats-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--acc, var(--gm-purple)); }
+.fr .stats-card.bg-info { --acc: var(--gm-indigo); } .fr .stats-card.bg-warning { --acc: #e0951f; } .fr .stats-card.bg-success { --acc: var(--ok); }
+.fr .stats-card .card-title { font-size: .8rem; font-weight: 600; color: var(--ink-500); }
+.fr .stats-card h2 { font-size: 2rem; font-weight: 750; letter-spacing: -.03em; color: var(--ink-900); }
+.fr .stats-card .card-text { color: var(--ink-400); font-size: .8rem; }
+.fr .stats-card:hover { transform: translateY(-2px); box-shadow: var(--sh-md) !important; }
+.fr .table { --bs-table-hover-bg: var(--gm-lilac-50); }
+.fr .table thead th, .fr table thead th { background: #fbfaff !important; color: var(--ink-400) !important; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; border-bottom: 1px solid var(--line) !important; }
+.fr .table td { color: var(--ink-700); border-color: #f0eef6; vertical-align: middle; }
+.fr .month-header, .fr [class*="month-header"] { background: #fbfaff !important; color: var(--ink-900) !important; border: 1px solid var(--line); border-radius: 12px !important; }
+
+/* Modaler */
+.fr .modal-content { border: 1px solid var(--line); border-radius: 20px; box-shadow: var(--sh-lg); }
+.fr .modal-header { border-bottom: 1px solid var(--line); background: #fbfaff; border-radius: 20px 20px 0 0; }
+.fr .modal-header .modal-title { font-weight: 700; letter-spacing: -.01em; }
+.fr .modal-footer { border-top: 1px solid var(--line); }
+.fr .modal-backdrop.show { opacity: .45; }
+.fr .list-group-item { border-color: var(--line); }
+
+.fr .footer { text-align: center; color: var(--ink-500); font-size: .8rem; border-top: 1px solid var(--line); padding-top: 18px; margin-top: 30px; background: none !important; }
+
+@media (max-width: 768px) {
+  .fr-apps, .fr-brand-sub, .fr-hide-sm, .fr .user-email { display: none !important; }
+  .fr-topbar { top: 6px; padding: 8px; gap: 8px; }
+  .fr-title { font-size: 1.3rem; }
+  .fr .auth-section { padding: 20px !important; }
+}
+@media print { .fr-topbar, .fr-page-head, .fr .footer { display: none !important; } }
+
+/* Exportknappar i Geomira-färger */
+.fr .btn-export { background: #fff !important; color: #c62828 !important; border: 1px solid #f5c2c2 !important; box-shadow: var(--sh-xs); }
+.fr .btn-export:hover { background: #fdecec !important; }
+.fr .btn-view { background: #fff !important; color: var(--gm-purple-700) !important; border: 1px solid var(--gm-lilac) !important; box-shadow: var(--sh-xs); }
+.fr .btn-view:hover { background: var(--gm-lilac-50) !important; }
+.fr .footer { box-shadow: none !important; border-radius: 0 !important; }
+/* Tabeller får rulla i sidled på mobil i stället för att göra sidan bredare */
+.fr #absencesContainer { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fr #absencesContainer table { min-width: 640px; }
